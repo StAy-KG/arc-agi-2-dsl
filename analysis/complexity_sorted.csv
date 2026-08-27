@@ -1,0 +1,60 @@
+rank,tier,category,task_ids,degrees_of_freedom_note
+1,1,simple_recolor_cyan_to_red,a79310a0,"1 фиксированная замена цвета, форма/позиция не меняются"
+2,1,fixed_color_remap_fill,54d9e175,фиксированная таблица цвет->цвет
+3,1,simple_3x_upscale,9172f3a0,фиксированный коэффициент масштаба
+4,1,color_to_shape_dictionary,d4469b4b,"фиксированный словарь цвет->форма, без геометрии входа"
+5,1,crop_and_tile_horizontal,28bf18c6,"обрезка по bbox + тайл x2, без параметров"
+6,1,pinwheel_rotation_tile,7953d61e,"4 фиксированных поворота, схема неизменна"
+7,1,tiling_geometric,00576224,фиксированный паттерн тайлинга
+8,2,inset_border_cyan_fill,50cb2852,"1 параметр (отступ=1), одна операция"
+9,2,staircase_decay,bbc9ae5d,"убывание длины на 1 за строку, без ветвлений"
+10,2,point_to_path,d4a91cb9;a2fd1cf0,"соединить 2 точки, минимум геометрии"
+11,2,diagonal_extrapolate_red,0b17323b,"продолжить диагональ, 1 направление"
+12,2,row_marker_copy_left_to_center,cbded52d,"копия левой ячейки в среднюю, фикс. позиции"
+13,2,nor_overlay_halves,0c9aba6e,1 булева операция (NOR) над 2 половинами
+14,2,or_overlay_halves,e133d23d,1 булева операция (OR)
+15,2,zoom_crop_marked_region,c909285e,"найти маркер, кроп фикс. размера"
+16,2,object_count_to_identity_matrix,d0f5fe59,"счёт объектов -> размер, 1 правило"
+17,2,upscale_by_distinct_color_count,d4b1c2b1,"счёт цветов -> коэффициент, 1 правило"
+18,2,extract_repeating_tile,7b7f7511,нужно определить период повтора
+19,3,keep_largest_color_rest_gray,9565186b,сравнение площадей всех цветов
+20,3,min_marker_count_rect_wins,7bb29440,сегментация + подсчёт точек внутри + сравнение
+21,3,mirror_corner_cluster_to_border,9d9215db,зеркалирование кластера на 4 угла
+22,3,rotate_bar_90cw_around_pivot_recolor,c074846d,поворот вокруг пивота + перекраска старой позиции
+23,3,gravity_toward_marked_wall,6ad5bdfd,направление гравитации + стек объектов
+24,3,color_coded_direction_slide,f3e62deb,словарь цвет->направление + движение до упора
+25,3,row_slide_left_onto_cyan_floor,9c56f360,per-row коллизия со 'полом'
+26,3,complete_plus_with_red,14754a24,поиск неполных крестов + достройка
+27,3,connect_dot_to_line_with_socket,ecdecbb3,поиск ближайших линий + отрисовка гнезда
+28,3,dot_to_dashed_row_rightward,97999447,фаза паттерна привязана к позиции
+29,3,point_to_gridlines,21f83797,точки порождают линии сетки
+30,3,pattern_fill_by_marker_color,a57f2f04,заливка декоративным паттерном по цвету
+31,3,fill_container_with_gray_bbox_holes,d37a1ef5,bbox точек + заливка контейнера
+32,3,overlay_same_size_containers,25e02866,поиск N контейнеров + наложение
+33,3,edge_marker_line_paint_absorb,0d87d2a6,парные маркеры + линия + поглощение прямоугольников
+34,3,enclosed_region_fill,7b6016b9,заливка по связности (flood fill)
+35,3,orientation_sort_border,a8c38be5,анализ направления выступа + сортировка в рамку
+36,3,symmetry_denoise_diamonds,d753a70b,симметрия + исправление ошибочных пикселей
+37,3,symmetry_denoise_fill,2546ccf6,симметрия + достройка
+38,4,shape_topology_to_color_mapping,e509e548,канонизация формы (инвариант к поворотам) -> цвет
+39,4,template_shape_transfer,57aa92db,найти шаблон + перенос формы с учётом цвета-якоря
+40,4,template_matching,94414823,рамка + угловые ключи + заливка по образцу
+41,4,mirror_across_divider_with_bridge,538b439f,"зеркалирование + мост, работает для N маркеров"
+42,4,stripe_zorder,1a2e2828,попарное сравнение полос + топологическая сортировка
+43,4,per_column_gravity_drop_with_obstacles,963c33f8,независимая физика по колонкам
+44,4,color_count_triangular_pyramid_stack,3d6c6e23,подсчёт + построение пирамиды + сортировка слоёв
+45,4,majority_pixel_family_recolor,1d61978c,глобальная агрегация по группам + сравнение
+46,4,shape_recolor_by_legend_reading_order,1da012fc,сортировка 2 множеств + сопоставление по порядку
+47,4,recolor_shapes_matching_bracket_key_shape,776ffc46,N независимых ключей + сопоставление форм
+48,4,extrapolate_lane_sequence,351d6448,детекция арифметической прогрессии + экстраполяция
+49,4,champion_steals_nose_pixel,df978a02,поиск макс. фигуры + направленный 'носик' у каждой другой
+50,4,river_ne_sw_or_nw_se_by_middle_column,7ec998c9,условие по чётности/позиции + 2 варианта пути
+51,4,ladder_rungcount_to_bar_with_mod3_marker,a1aa0c1e,3 независимых правила в одной задаче
+52,4,empty_space_above_water_indicator,b0c4d837,"измерение полости - жидкость, маппинг в индикатор"
+53,4,stack_strips_between_blue_cyan,505fff84,поиск пар маркеров + извлечение полос + стек
+54,4,stack_strips_between_cyan_pairs,aab50785,поиск N пар 2x2 блоков + извлечение + стек
+55,4,snake_length_triangle_wave_fill,5d588b4d,подсчёт длины + генерация треугольной волны с wrap
+56,5,template_fragment_completion,d6542281,2 разных механизма якорения (по цвету и позиционный)
+57,5,hidden_grid_projection_expand_merge,33067df9,проекция сетки + масштаб + условное слияние прямоугольников
+58,5,uniform_line_tile_placement,15696249,определение направления + позиции по индексу строки/столбца
+59,5,tower_wall_diagonal_raycast,1190bc91,"многофазная система: базис/остальные/стены, приоритеты, flood fill"
